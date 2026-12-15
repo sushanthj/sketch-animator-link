@@ -39,7 +39,7 @@
     (async () => {
       let url = null;
       for (const f of [fromApi, fromPages]) { try { url = await f(); if (url) break; } catch (e) { /* try next */ } }
-      if (!url || !/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) {
+      if (!url || !/^https:\/\/[a-z0-9-]+(\.trycloudflare\.com|(\.app)?\.lhr\.life)$/.test(url)) {
         document.getElementById('spin').remove();
         msg.textContent = "Couldn't find the PC's address. It may be off or restarting. Try again in a minute.";
         link.innerHTML = '<a href="javascript:location.reload()">Retry</a>';
